@@ -45,6 +45,8 @@ body{background:var(--bg);color:var(--text);
 .live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:blink 2s infinite}
 .live.sim{color:var(--warn);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3)}
 .live.sim i{background:var(--warn)}
+.live.late{color:var(--err);background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3)}
+.live.late i{background:var(--err)}
 @keyframes blink{50%{opacity:.3}}
 
 .clockbox{display:flex;flex-direction:column;gap:2px}
@@ -66,6 +68,7 @@ body{background:var(--bg);color:var(--text);
   font-variant-numeric:tabular-nums;line-height:1.1}
 .countdown .val.ok{color:var(--ok)}
 .countdown .val.warn{color:var(--warn)}
+.countdown .val.late{color:var(--err);animation:blink 1s infinite}
 
 .theme-btn{background:var(--panel2);border:1px solid var(--border);color:var(--text);
   border-radius:10px;width:clamp(34px,2.8vw,44px);height:clamp(34px,2.8vw,44px);
@@ -117,7 +120,7 @@ body{background:var(--bg);color:var(--text);
 .critical .okmsg{color:var(--ok);font-size:clamp(.7rem,.8vw,.9rem);font-weight:700}
 
 .panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;
-  padding:clamp(10px,1vw,18px);display:flex;flex-direction:column;gap:8px;min-height:0}
+  padding:clamp(10px,1vw,16px);display:flex;flex-direction:column;gap:8px;min-height:0}
 .panel-h{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;gap:10px}
 .panel-t{font-size:clamp(.65rem,.75vw,.85rem);font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
 .panel-sub{font-size:clamp(.6rem,.7vw,.8rem);color:var(--muted)}
@@ -128,10 +131,8 @@ body{background:var(--bg);color:var(--text);
 .chart-legend span{display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:600}
 .chart-legend i{width:12px;height:3px;border-radius:2px}
 
-/* ===== ОСНОВНАЯ СЕТКА 2×2 ===== */
 .main-grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(8px,.9vw,14px);flex:1;min-height:0}
 
-/* ===== ПОГОДНЫЙ ВИДЖЕТ ===== */
 .weather-widget{background:var(--panel);border:1px solid var(--border);border-radius:10px;
   padding:clamp(10px,1vw,16px);display:flex;flex-direction:column;gap:clamp(6px,.6vw,10px);
   min-height:0;position:relative;overflow:hidden}
@@ -139,22 +140,16 @@ body{background:var(--bg);color:var(--text);
 .weather-content{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(6px,.7vw,10px);flex:1;min-height:0}
 .weather-top{display:flex;align-items:center;gap:clamp(10px,1.2vw,16px);flex-shrink:0}
 .weather-icon{font-size:clamp(2rem,3.2vw,3.6rem);line-height:1;
-  filter:drop-shadow(0 2px 8px var(--shadow));
-  animation:weatherBounce 3s ease-in-out infinite}
+  filter:drop-shadow(0 2px 8px var(--shadow));animation:weatherBounce 3s ease-in-out infinite}
 @keyframes weatherBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.weather-temp{font-size:clamp(1.6rem,2.6vw,2.8rem);font-weight:900;color:var(--accent);
-  letter-spacing:-2px;line-height:1}
+.weather-temp{font-size:clamp(1.6rem,2.6vw,2.8rem);font-weight:900;color:var(--accent);letter-spacing:-2px;line-height:1}
 .weather-desc{font-size:clamp(.7rem,.82vw,.92rem);color:var(--text);font-weight:600}
-.weather-location{font-size:clamp(.62rem,.72vw,.82rem);color:var(--muted);
-  display:flex;align-items:center;gap:4px;flex-shrink:0}
-.weather-details{display:flex;gap:clamp(8px,1vw,14px);flex-wrap:wrap;
-  font-size:clamp(.62rem,.72vw,.8rem);color:var(--muted);flex-shrink:0}
+.weather-location{font-size:clamp(.62rem,.72vw,.82rem);color:var(--muted);display:flex;align-items:center;gap:4px;flex-shrink:0}
+.weather-details{display:flex;gap:clamp(8px,1vw,14px);flex-wrap:wrap;font-size:clamp(.62rem,.72vw,.8rem);color:var(--muted);flex-shrink:0}
 .weather-details span{display:flex;align-items:center;gap:4px}
 
-/* Прогноз на 5 дней */
 .weather-forecast{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,.5vw,8px);
-  margin-top:auto;flex-shrink:0;padding-top:clamp(6px,.7vw,10px);
-  border-top:1px solid var(--border)}
+  margin-top:auto;flex-shrink:0;padding-top:clamp(6px,.7vw,10px);border-top:1px solid var(--border)}
 .wf-day{background:var(--input);border:1px solid var(--border);border-radius:8px;
   padding:clamp(5px,.6vw,9px) clamp(3px,.4vw,6px);text-align:center;
   display:flex;flex-direction:column;gap:2px;transition:.2s}
@@ -165,36 +160,25 @@ body{background:var(--bg);color:var(--text);
 .wf-icon{font-size:clamp(1rem,1.4vw,1.6rem);line-height:1}
 .wf-temp{font-size:clamp(.6rem,.72vw,.82rem);font-weight:800;color:var(--text)}
 
-/* Частицы погоды */
-.w-rain{position:absolute;width:1.5px;height:14px;
-  background:linear-gradient(to bottom,transparent,var(--rain-color));
-  animation:w-fall linear infinite}
+.w-rain{position:absolute;width:1.5px;height:14px;background:linear-gradient(to bottom,transparent,var(--rain-color));animation:w-fall linear infinite}
 @keyframes w-fall{to{transform:translateY(320px)}}
-.w-snow{position:absolute;background:var(--snow-color);border-radius:50%;
-  box-shadow:0 0 3px rgba(255,255,255,.5);animation:w-snowfall linear infinite}
-@keyframes w-snowfall{
-  0%{transform:translateY(-10px) translateX(0)}
-  50%{transform:translateY(150px) translateX(10px)}
-  100%{transform:translateY(320px) translateX(-10px)}
-}
-.w-cloud{position:absolute;background:var(--cloud-color);border-radius:50%;
-  filter:blur(12px);animation:w-drift linear infinite}
+.w-snow{position:absolute;background:var(--snow-color);border-radius:50%;box-shadow:0 0 3px rgba(255,255,255,.5);animation:w-snowfall linear infinite}
+@keyframes w-snowfall{0%{transform:translateY(-10px) translateX(0)}50%{transform:translateY(150px) translateX(10px)}100%{transform:translateY(320px) translateX(-10px)}}
+.w-cloud{position:absolute;background:var(--cloud-color);border-radius:50%;filter:blur(12px);animation:w-drift linear infinite}
 @keyframes w-drift{from{transform:translateX(-60px)}to{transform:translateX(320px)}}
-.w-sun{position:absolute;background:radial-gradient(circle,var(--sun-color) 0%,transparent 70%);
-  border-radius:50%;animation:w-pulse 6s ease-in-out infinite alternate}
+.w-sun{position:absolute;background:radial-gradient(circle,var(--sun-color) 0%,transparent 70%);border-radius:50%;animation:w-pulse 6s ease-in-out infinite alternate}
 @keyframes w-pulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.4);opacity:1}}
 .w-flash{position:absolute;inset:0;background:#fff;opacity:0;animation:w-flash 4s infinite}
 @keyframes w-flash{0%,92%,95%,100%{opacity:0}93%{opacity:.2}94%{opacity:0}96%{opacity:.12}}
 
-/* ===== ЖУРНАЛ ДЕЙСТВИЙ (КОМПАКТНЫЙ) ===== */
 .logs-panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;
   padding:clamp(10px,1vw,16px);display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
 .logs-list{overflow-y:auto;flex:1;min-height:0;
-  font-size:clamp(.62rem,.72vw,.8rem);font-family:ui-monospace,monospace;
-  display:flex;flex-direction:column;gap:4px}
-.log-item{padding:clamp(4px,.5vw,7px) clamp(6px,.7vw,10px);
+  font-size:clamp(.6rem,.7vw,.78rem);font-family:ui-monospace,monospace;
+  display:flex;flex-direction:column;gap:3px}
+.log-item{padding:clamp(3px,.4vw,6px) clamp(5px,.6vw,9px);
   border-left:3px solid var(--border);background:var(--input);border-radius:4px;
-  display:flex;gap:6px;align-items:baseline;flex-shrink:0}
+  display:flex;gap:5px;align-items:baseline;flex-shrink:0}
 .log-item.success{border-left-color:var(--ok)}
 .log-item.error{border-left-color:var(--err)}
 .log-item.warning{border-left-color:var(--warn)}
@@ -260,7 +244,7 @@ tr:hover td{background:var(--input)}
 @media(max-width:1200px){.kpis{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){
   .kpis{grid-template-columns:repeat(2,1fr)}
-  .main-grid{grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr 1fr}
+  .main-grid{grid-template-columns:1fr;grid-template-rows:auto auto auto auto}
   .hdr{flex-wrap:wrap}
 }
 ::-webkit-scrollbar{width:8px;height:8px}
@@ -281,7 +265,7 @@ tr:hover td{background:var(--input)}
     </div>
     <div class="hdr-right">
       <div class="countdown">
-        <div class="lbl">След. проверка через</div>
+        <div class="lbl" id="cdLabel">След. проверка через</div>
         <div class="val" id="countdown">--:--</div>
       </div>
       <button class="theme-btn" id="themeBtn" title="Сменить тему">☀️</button>
@@ -303,7 +287,6 @@ tr:hover td{background:var(--input)}
       <div class="clist" id="clist"><div class="okmsg">✓ Все системы работают штатно</div></div>
     </div>
     <div class="main-grid">
-      <!-- Строка 1: график 24ч + погода -->
       <div class="panel">
         <div class="panel-h">
           <div class="panel-t">Доступность и отклик · 24 часа</div>
@@ -326,8 +309,6 @@ tr:hover td{background:var(--input)}
           </div>
         </div>
       </div>
-
-      <!-- Строка 2: отклик по сервисам + журнал -->
       <div class="panel">
         <div class="panel-h"><div class="panel-t">Отклик по сервисам, мс · 4 часа</div></div>
         <div class="chartbox"><canvas id="chLat"></canvas></div>
@@ -335,7 +316,7 @@ tr:hover td{background:var(--input)}
       <div class="logs-panel">
         <div class="panel-h">
           <div class="panel-t">Журнал действий</div>
-          <div class="panel-sub">последние 10</div>
+          <div class="panel-sub" id="logsMeta">последние 10</div>
         </div>
         <div class="logs-list" id="logsList"></div>
       </div>
@@ -388,6 +369,7 @@ tr:hover td{background:var(--input)}
 
 <script>
 const CHECK_INTERVAL = 15 * 60 * 1000;
+const LATE_THRESHOLD = 20 * 60 * 1000; // 20 минут = опоздание
 let D = null, isReal = false, charts = {};
 const SIM_SITES = ['Root','KFWR','Kizamia Notes','Upscale Image','Kizamia Weather'];
 const SIM_BASE = {Root:110, KFWR:145, 'Kizamia Notes':130, 'Upscale Image':175, 'Kizamia Weather':140};
@@ -403,6 +385,7 @@ function timeAgo(iso){
   if(d<86400)return Math.floor(d/3600)+'ч';return Math.floor(d/86400)+'д';
 }
 function css(v){return getComputedStyle(document.body).getPropertyValue(v).trim();}
+function getNow(){return D && D.last_updated ? new Date(D.last_updated).getTime() : Date.now();}
 
 /* ===== ЧАСЫ МСК ===== */
 function tickClock(){
@@ -415,9 +398,9 @@ function tickClock(){
 }
 setInterval(tickClock,1000); tickClock();
 
-/* ===== ТАЙМЕР С АВТОСБРОСОМ ===== */
+/* ===== ТАЙМЕР С ДЕТЕКТОРОМ ОПАЗДАНИЯ ===== */
 function tickCountdown(){
-  const el=$('#countdown');
+  const el=$('#countdown'), lbl=$('#cdLabel');
   let lastTs = null;
   if(D && D.last_updated){
     const parsed = new Date(D.last_updated).getTime();
@@ -428,11 +411,26 @@ function tickCountdown(){
     else { const now = Date.now(); lastTs = now - (now % CHECK_INTERVAL); }
   }
   const next = lastTs + CHECK_INTERVAL;
-  let rem = Math.max(0, next - Date.now());
-  if(rem <= 0){ lastTs = Date.now(); rem = CHECK_INTERVAL; }
-  const m=Math.floor(rem/60000), s=Math.floor((rem%60000)/1000);
-  el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  el.className='val '+(rem<60000?'ok':rem<180000?'warn':'');
+  let rem = next - Date.now();
+  
+  if(rem <= 0){
+    // Action опоздал
+    const late = Math.abs(rem);
+    if(late > LATE_THRESHOLD){
+      el.textContent = `+${Math.floor(late/60000)}м`;
+      el.className = 'val late';
+      lbl.textContent = '⚠ Action опоздал на';
+    } else {
+      el.textContent = '00:00';
+      el.className = 'val warn';
+      lbl.textContent = 'Ожидание Action...';
+    }
+  } else {
+    const m=Math.floor(rem/60000), s=Math.floor((rem%60000)/1000);
+    el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    el.className='val '+(rem<60000?'ok':rem<180000?'warn':'');
+    lbl.textContent = 'След. проверка через';
+  }
 }
 setInterval(tickCountdown,1000); tickCountdown();
 
@@ -454,7 +452,7 @@ $('#tabs').onclick=e=>{
   if(D)render();
 };
 
-/* ===== ПОГОДА (Open-Meteo) ===== */
+/* ===== ПОГОДА ===== */
 const WEATHER_CODES = {
   0:{desc:'Ясно',emoji:'☀️'},1:{desc:'Преимущ. ясно',emoji:'🌤️'},2:{desc:'Облачность',emoji:'⛅'},
   3:{desc:'Пасмурно',emoji:'☁️'},45:{desc:'Туман',emoji:'🌫️'},48:{desc:'Изморозь',emoji:'🌫️'},
@@ -468,7 +466,6 @@ const WEATHER_CODES = {
   95:{desc:'Гроза',emoji:'⛈️'},96:{desc:'Гроза с градом',emoji:'⛈️'},99:{desc:'Сильная гроза',emoji:'⛈️'}
 };
 function getWeatherInfo(code){return WEATHER_CODES[code]||{desc:'Нет данных',emoji:'🌡️'};}
-
 let weatherCity = localStorage.getItem('ttWeatherCity') || '';
 const weekDaysShort = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
 
@@ -482,19 +479,15 @@ async function fetchJSON(url, timeoutMs=8000){
     return await r.json();
   }catch(e){clearTimeout(timer);return null;}
 }
-
 async function geocodeCity(name){
   const data = await fetchJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=ru&format=json`);
-  if(data?.results?.length) return data.results[0];
-  return null;
+  return data?.results?.length ? data.results[0] : null;
 }
-
 async function fetchWeather(lat, lon){
   return await fetchJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}`
     +`&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code`
     +`&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`);
 }
-
 async function tryGeolocation(){
   return new Promise(resolve=>{
     if(!navigator.geolocation) return resolve(null);
@@ -505,29 +498,20 @@ async function tryGeolocation(){
     );
   });
 }
-
 async function reverseGeocode(lat,lon){
   const data = await fetchJSON(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=ru&zoom=10`);
-  if(data?.address){
-    const a=data.address;
-    return a.city||a.town||a.village||a.state||'Моё местоположение';
-  }
+  if(data?.address){const a=data.address;return a.city||a.town||a.village||a.state||'Моё местоположение';}
   return 'Моё местоположение';
 }
-
 function getCityFromTimezone(){
-  try{
-    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
-    return tz.split('/').pop()?.replace(/_/g,' ').trim()||'Москва';
-  }catch(e){return 'Москва';}
+  try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    return tz.split('/').pop()?.replace(/_/g,' ').trim()||'Москва';}catch(e){return 'Москва';}
 }
 
 function updateWeatherBackground(code){
-  const bg=$('#weatherBg');
-  if(!bg)return;
+  const bg=$('#weatherBg'); if(!bg)return;
   bg.innerHTML='';
   const add=(cls,count,fn)=>{for(let i=0;i<count;i++){const e=document.createElement('div');e.className=cls;fn(e);bg.appendChild(e);}};
-  
   if([0,1].includes(code)){
     add('w-sun',3,e=>{e.style.cssText=`width:${80+Math.random()*100}px;height:${80+Math.random()*100}px;top:${Math.random()*60}%;left:${Math.random()*60}%;animation-delay:${Math.random()*3}s;`;});
   }else if([2,3,45,48].includes(code)){
@@ -546,7 +530,6 @@ function updateWeatherBackground(code){
 
 async function loadWeather(){
   let cityName=weatherCity, lat, lon;
-  
   if(cityName){
     const geo=await geocodeCity(cityName);
     if(geo){lat=geo.latitude;lon=geo.longitude;cityName=geo.name;}
@@ -560,47 +543,33 @@ async function loadWeather(){
     if(geoPos){lat=geoPos.lat;lon=geoPos.lon;cityName=await reverseGeocode(lat,lon);}
     else{cityName=getCityFromTimezone();const geo=await geocodeCity(cityName);if(geo){lat=geo.latitude;lon=geo.longitude;cityName=geo.name;}}
   }
-  
   if(!lat||!lon){
     $('#weatherContent').innerHTML=`<div style="text-align:center;color:var(--muted);padding:10px 0"><div style="font-size:1.3rem;margin-bottom:4px">⚠️</div><div style="font-size:.75rem">Не удалось определить местоположение</div></div>`;
     return;
   }
-  
   const data=await fetchWeather(lat,lon);
   if(!data?.current){
     $('#weatherContent').innerHTML=`<div style="text-align:center;color:var(--muted);padding:10px 0"><div style="font-size:1.3rem;margin-bottom:4px">⚠️</div><div style="font-size:.75rem">Сервер погоды недоступен</div></div>`;
     return;
   }
-  
-  const cur=data.current;
-  const daily=data.daily;
+  const cur=data.current, daily=data.daily;
   const info=getWeatherInfo(cur.weather_code);
-  
   updateWeatherBackground(cur.weather_code);
-  
   const maxT=daily?.temperature_2m_max?.[0]!=null?Math.round(daily.temperature_2m_max[0]):'—';
   const minT=daily?.temperature_2m_min?.[0]!=null?Math.round(daily.temperature_2m_min[0]):'—';
   const humidity=cur.relative_humidity_2m!=null?`${Math.round(cur.relative_humidity_2m)}%`:'—';
   const wind=cur.wind_speed_10m!=null?`${Math.round(cur.wind_speed_10m)} км/ч`:'—';
   const feels=cur.apparent_temperature!=null?`${Math.round(cur.apparent_temperature)}°`:'—';
-  
-  // Прогноз на 5 дней
   let forecastHTML='';
   if(daily?.time){
-    const today=new Date().getDay();
     for(let i=0;i<Math.min(5,daily.time.length);i++){
       const d=new Date(daily.time[i]);
       const dayName=i===0?'Сегодня':weekDaysShort[d.getDay()];
       const dayInfo=getWeatherInfo(daily.weather_code[i]);
       const tMax=Math.round(daily.temperature_2m_max[i]);
-      forecastHTML+=`<div class="wf-day ${i===0?'today':''}">
-        <div class="wf-name">${dayName}</div>
-        <div class="wf-icon">${dayInfo.emoji}</div>
-        <div class="wf-temp">${tMax}°</div>
-      </div>`;
+      forecastHTML+=`<div class="wf-day ${i===0?'today':''}"><div class="wf-name">${dayName}</div><div class="wf-icon">${dayInfo.emoji}</div><div class="wf-temp">${tMax}°</div></div>`;
     }
   }
-  
   $('#weatherContent').innerHTML=`
     <div class="weather-top">
       <div class="weather-icon">${info.emoji}</div>
@@ -616,11 +585,10 @@ async function loadWeather(){
       <span>🌡 Ощущ. ${feels}</span>
       <span style="color:var(--accent)">↑${maxT}° ↓${minT}°</span>
     </div>
-    ${forecastHTML?`<div class="weather-forecast">${forecastHTML}</div>`:''}
-  `;
+    ${forecastHTML?`<div class="weather-forecast">${forecastHTML}</div>`:''}`;
 }
 
-/* ===== ЗАГРУЗКА ДАННЫХ ===== */
+/* ===== ЗАГРУЗКА ===== */
 async function load(){
   try{
     const r=await fetch('uptime-data.json?t='+Date.now());
@@ -637,8 +605,16 @@ async function load(){
 
 function updateLiveBadge(){
   const b=$('#liveBadge');
-  if(isReal){b.className='live';b.innerHTML='<i></i>В ЭФИРЕ';}
-  else{b.className='live sim';b.innerHTML='<i></i>СИМУЛЯЦИЯ';}
+  if(!isReal){b.className='live sim';b.innerHTML='<i></i>СИМУЛЯЦИЯ';return;}
+  const last = D?.last_updated ? new Date(D.last_updated).getTime() : 0;
+  const late = Date.now() - last;
+  if(late > LATE_THRESHOLD){
+    b.className='live late';
+    b.innerHTML=`<i></i>ОПОЗДАНИЕ ${Math.floor(late/60000)}м`;
+  } else {
+    b.className='live';
+    b.innerHTML='<i></i>В ЭФИРЕ';
+  }
 }
 
 /* ===== СИМУЛЯЦИЯ ===== */
@@ -658,30 +634,30 @@ function initSim(){
     D.sites[n].history=arr;
   });
   D.logs=[
-    {time:new Date().toISOString(),site:'Дашборд',action:'Запуск симуляции мониторинга',status:'info'},
-    {time:new Date().toISOString(),site:'Root',action:'Проверка завершена: 200, 110мс',status:'success'},
-    {time:new Date().toISOString(),site:'KFWR',action:'Проверка завершена: 200, 145мс',status:'success'},
-    {time:new Date().toISOString(),site:'Kizamia Notes',action:'Проверка завершена: 200, 130мс',status:'success'},
-    {time:new Date().toISOString(),site:'Upscale Image',action:'Проверка завершена: 200, 175мс',status:'success'},
-    {time:new Date().toISOString(),site:'Kizamia Weather',action:'Проверка завершена: 200, 140мс',status:'success'}
+    {time:new Date().toISOString(),site:'Дашборд',action:'Запуск симуляции',status:'info'},
+    {time:new Date().toISOString(),site:'Root',action:'✓ HTTP 200, 110мс',status:'success'},
+    {time:new Date().toISOString(),site:'KFWR',action:'✓ HTTP 200, 145мс',status:'success'},
+    {time:new Date().toISOString(),site:'Kizamia Notes',action:'✓ HTTP 200, 130мс',status:'success'},
+    {time:new Date().toISOString(),site:'Upscale Image',action:'✓ HTTP 200, 175мс',status:'success'},
+    {time:new Date().toISOString(),site:'Kizamia Weather',action:'✓ HTTP 200, 140мс',status:'success'}
   ];
 }
 
 function jitterSim(){
   if(isReal)return;
+  const now = new Date();
   SIM_SITES.forEach(n=>{
     const s=D.sites[n];
-    s.history.forEach(h=>{if(h.status==='up')h.ms=Math.max(40,Math.round(h.ms+(Math.random()-.5)*25));});
     const last=s.history[s.history.length-1];
     const newMs=Math.max(40,Math.round(last.ms+(Math.random()-.5)*30));
     const down=Math.random()<0.02;
-    s.history.push({time:new Date().toISOString(),status:down?'down':'up',
+    s.history.push({time:now.toISOString(),status:down?'down':'up',
       ms:newMs,code:down?503:200,is_functional:!down});
     if(s.history.length>288)s.history.shift();
     s.current_ms=newMs; s.current_status=down?'down':'up';
-    D.logs.push({time:new Date().toISOString(),site:n,action:down?`Ошибка: HTTP ${down?503:200}`:`Проверка завершена: 200, ${newMs}мс`,status:down?'error':'success'});
   });
-  D.last_updated=new Date().toISOString();
+  D.last_updated=now.toISOString();
+  D.logs.push({time:now.toISOString(),site:'Дашборд',action:'Симуляция обновлена',status:'info'});
   if(D.logs.length>50)D.logs.shift();
   render();
 }
@@ -690,7 +666,7 @@ setInterval(jitterSim,10000);
 /* ===== РЕНДЕР ===== */
 function render(){
   if(!D||!D.sites||Object.keys(D.sites).length===0){
-    $('#kpis').innerHTML='<div class="empty-msg">Нет данных для отображения</div>';
+    $('#kpis').innerHTML='<div class="empty-msg">Нет данных</div>';
     $('#clist').innerHTML='<div class="okmsg">✓ Нет данных</div>';
     $('#logsList').innerHTML='<div class="empty-msg">Нет логов</div>';
     $('#sitesGrid').innerHTML='<div class="empty-msg">Нет сервисов</div>';
@@ -708,20 +684,21 @@ function renderKPIs(){
   const upCount=sites.filter(s=>s.current_status==='up').length;
   const avgMs=n?Math.round(sites.reduce((a,s)=>a+(s.current_ms||0),0)/n):0;
   const downCount=sites.filter(s=>s.current_status==='down').length;
+  const now=getNow(), windowMs=24*60*60*1000;
   let totalChecks=0, totalUp=0;
   sites.forEach(s=>{
-    const h=(s.history||[]).filter(x=>new Date(x.time)>Date.now()-86400000);
+    const h=(s.history||[]).filter(x=>{const t=new Date(x.time).getTime();return t>now-windowMs&&t<=now;});
     totalChecks+=h.length; totalUp+=h.filter(x=>x.status==='up').length;
   });
   const uptime24=totalChecks?(totalUp/totalChecks*100):100;
-  const inc24=sites.reduce((a,s)=>a+(s.history||[]).filter(h=>h.status==='down'&&new Date(h.time)>Date.now()-86400000).length,0);
+  const inc24=sites.reduce((a,s)=>a+(s.history||[]).filter(h=>{const t=new Date(h.time).getTime();return h.status==='down'&&t>now-windowMs&&t<=now;}).length,0);
   const badge=isReal?'<span class="badge real">✓ реальные</span>':'<span class="badge sim">⚠ приблизительные</span>';
   $('#kpis').innerHTML=[
     {l:'Сервисов онлайн',v:`${upCount}/${n}`,d:`${Math.round(upCount/n*100)}% доступных`,c:upCount===n?'ok':'err'},
     {l:'Доступность 24ч',v:uptime24.toFixed(2)+'%',d:`${inc24} сбоев за сутки`,c:uptime24>99?'ok':'err'},
     {l:'Средний отклик',v:avgMs+' мс',d:'по всем сервисам',c:avgMs<300?'ok':'warn'},
     {l:'Активных инцидентов',v:downCount,d:downCount?'требуют внимания':'стабильно',c:downCount?'err':'ok'},
-    {l:'Последняя проверка',v:timeAgo(D.last_updated),d:isReal?'данные получены':'данные имитируются',c:''},
+    {l:'Последняя проверка',v:timeAgo(D.last_updated),d:`записей: ${sites.reduce((a,s)=>a+(s.history||[]).length,0)}`,c:''},
   ].map(k=>`<div class="kpi ${k.c}"><div class="l">${k.l}</div><div class="v">${k.v}</div><div class="d">${k.d} ${badge}</div></div>`).join('');
 }
 
@@ -734,6 +711,7 @@ function renderCritical(){
 
 function renderLogs(){
   const logs=(D.logs||[]).slice(-10).reverse();
+  $('#logsMeta').textContent=`последние 10 из ${(D.logs||[]).length}`;
   if(logs.length===0){$('#logsList').innerHTML='<div class="empty-msg">Нет логов</div>';return;}
   $('#logsList').innerHTML=logs.map(l=>{
     const time=new Date(l.time).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -741,78 +719,114 @@ function renderLogs(){
   }).join('');
 }
 
+/* ===== ГЛАВНЫЙ ГРАФИК — ВРЕМЕННЫЙ БИННИНГ ===== */
 function renderMainChart(){
   const names=Object.keys(D.sites);
   if(names.length===0)return;
-  const points=288, now=Date.now();
-  const labels=[], uptimeData=[], latData=[];
-  for(let i=points-1;i>=0;i--){
-    const t=now-i*5*60000, d=new Date(t);
-    labels.push(i%12===0?d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'');
-    let upSum=0,latSum=0,cnt=0;
-    names.forEach(n=>{
-      const h=D.sites[n].history||[];
-      const idx=Math.floor(i*h.length/points);
-      const pt=h[idx];
-      if(pt){upSum+=pt.status==='up'?100:0;latSum+=pt.ms||0;cnt++;}
+  const now=getNow();
+  const windowMs=24*60*60*1000;
+  const points=288;
+  const bucketSize=windowMs/points;
+  
+  // Собираем данные в бакеты по времени
+  const buckets=Array.from({length:points},()=>({up:0,down:0,latSum:0,latCnt:0}));
+  
+  names.forEach(n=>{
+    const h=D.sites[n].history||[];
+    h.forEach(pt=>{
+      const t=new Date(pt.time).getTime();
+      if(isNaN(t)||t<now-windowMs||t>now)return;
+      const idx=Math.floor((t-(now-windowMs))/bucketSize);
+      if(idx<0||idx>=points)return;
+      const b=buckets[idx];
+      if(pt.status==='up')b.up++; else b.down++;
+      if(pt.ms>0){b.latSum+=pt.ms;b.latCnt++;}
     });
-    uptimeData.push(cnt?+(upSum/cnt).toFixed(2):100);
-    latData.push(cnt?Math.round(latSum/cnt):0);
+  });
+  
+  // Формируем ряды: пустые бакеты = null (разрыв линии)
+  const labels=[], uptimeData=[], latData=[];
+  for(let i=0;i<points;i++){
+    const t=now-windowMs+i*bucketSize;
+    const d=new Date(t);
+    labels.push(i%12===0?d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'');
+    const b=buckets[i];
+    if(b.up+b.down>0){
+      uptimeData.push(+((b.up/(b.up+b.down))*100).toFixed(2));
+      latData.push(b.latCnt>0?Math.round(b.latSum/b.latCnt):null);
+    } else {
+      uptimeData.push(null);
+      latData.push(null);
+    }
   }
+  
   if(charts.main)charts.main.destroy();
   charts.main=new Chart($('#chMain'),{
     type:'line',
     data:{labels,datasets:[
       {label:'Доступность %',data:uptimeData,borderColor:css('--ok'),backgroundColor:css('--ok')+'22',
-        borderWidth:2,tension:.4,fill:true,pointRadius:0,pointHoverRadius:5,yAxisID:'y'},
+        borderWidth:2,tension:.3,fill:true,pointRadius:0,pointHoverRadius:5,yAxisID:'y',spanGaps:true},
       {label:'Отклик мс',data:latData,borderColor:css('--accent'),backgroundColor:'transparent',
-        borderWidth:2,tension:.4,fill:false,pointRadius:0,pointHoverRadius:5,yAxisID:'y1'}
+        borderWidth:2,tension:.3,fill:false,pointRadius:0,pointHoverRadius:5,yAxisID:'y1',spanGaps:true}
     ]},
-    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    options:{responsive:true,maintainAspectRatio:false,animation:{duration:600},
+      interaction:{mode:'index',intersect:false},
       plugins:{legend:{display:false},tooltip:{backgroundColor:css('--panel2'),titleColor:css('--text'),
         bodyColor:css('--text'),borderColor:css('--border'),borderWidth:1,padding:12,displayColors:true,
-        callbacks:{title:items=>{const i=items[0].dataIndex,t=new Date(now-(points-1-i)*5*60000);return t.toLocaleString('ru-RU');}}}},
+        callbacks:{title:items=>{const i=items[0].dataIndex,t=new Date(now-windowMs+i*bucketSize);return t.toLocaleString('ru-RU');}}}},
       scales:{
         x:{grid:{color:css('--grid'),drawBorder:false},ticks:{color:css('--muted'),font:{size:11},maxRotation:0,autoSkip:true,maxTicksLimit:8}},
         y:{position:'left',min:90,max:100,grid:{color:css('--grid'),drawBorder:false},ticks:{color:css('--ok'),font:{size:11,weight:'600'},callback:v=>v+'%'}},
-        y1:{position:'right',min:0,grid:{display:false},ticks:{color:css('--accent'),font:{size:11,weight:'600'},callback:v=>v+'мс'}}
+        y1:{position:'right',min:0,suggestedMax:500,grid:{display:false},ticks:{color:css('--accent'),font:{size:11,weight:'600'},callback:v=>v+'мс'}}
       }
     }
   });
 }
 
+/* ===== ГРАФИК ОТКЛИКА ПО СЕРВИСАМ — ВРЕМЕННЫЙ БИННИНГ ===== */
 function renderLatChart(){
   const names=Object.keys(D.sites);
   if(names.length===0)return;
+  const now=getNow();
+  const windowMs=4*60*60*1000;
+  const points=48;
+  const bucketSize=windowMs/points;
   
-  let maxLen=0;
-  names.forEach(n=>{
-    const h=(D.sites[n].history||[]).slice(-48);
-    if(h.length>maxLen)maxLen=h.length;
-  });
+  const labels=[];
+  for(let i=0;i<points;i++){
+    const t=now-windowMs+i*bucketSize;
+    const d=new Date(t);
+    labels.push(d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
+  }
   
-  const refSite=names.reduce((best,n)=>{
-    const len=(D.sites[n].history||[]).length;
-    return len>(D.sites[best]?.history||[]).length?n:best;
-  },names[0]);
-  const refHistory=(D.sites[refSite].history||[]).slice(-maxLen);
-  const labels=refHistory.map(x=>new Date(x.time).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
-  
-  const datasets=names.map((n,i)=>{
-    const h=(D.sites[n].history||[]).slice(-maxLen);
-    const data=Array(maxLen).fill(0).map((_,j)=>h[j]?h[j].ms:0);
-    return {label:n,data,borderColor:COLORS[i%COLORS.length],
-      backgroundColor:COLORS[i%COLORS.length]+'15',borderWidth:2,tension:.4,fill:false,pointRadius:0,pointHoverRadius:4};
+  const datasets=names.map((n,idx)=>{
+    const buckets=Array.from({length:points},()=>({sum:0,cnt:0}));
+    const h=D.sites[n].history||[];
+    h.forEach(pt=>{
+      const t=new Date(pt.time).getTime();
+      if(isNaN(t)||t<now-windowMs||t>now)return;
+      const bIdx=Math.floor((t-(now-windowMs))/bucketSize);
+      if(bIdx<0||bIdx>=points||!pt.ms)return;
+      buckets[bIdx].sum+=pt.ms;
+      buckets[bIdx].cnt++;
+    });
+    const data=buckets.map(b=>b.cnt>0?Math.round(b.sum/b.cnt):null);
+    return {label:n,data,borderColor:COLORS[idx%COLORS.length],
+      backgroundColor:COLORS[idx%COLORS.length]+'15',borderWidth:2,tension:.3,fill:false,
+      pointRadius:0,pointHoverRadius:4,spanGaps:true};
   });
   
   if(charts.lat)charts.lat.destroy();
   charts.lat=new Chart($('#chLat'),{
     type:'line',data:{labels,datasets},
-    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    options:{responsive:true,maintainAspectRatio:false,animation:{duration:600},
+      interaction:{mode:'index',intersect:false},
       plugins:{legend:{display:true,position:'bottom',labels:{color:css('--muted'),font:{size:10},boxWidth:10,padding:8}},
         tooltip:{backgroundColor:css('--panel2'),titleColor:css('--text'),bodyColor:css('--text'),borderColor:css('--border'),borderWidth:1,padding:10}},
-      scales:{x:{grid:{color:css('--grid'),drawBorder:false},ticks:{color:css('--muted'),font:{size:9},maxTicksLimit:6}},
-        y:{beginAtZero:true,grid:{color:css('--grid'),drawBorder:false},ticks:{color:css('--muted'),font:{size:10},callback:v=>v+'мс'}}}
+      scales:{
+        x:{grid:{color:css('--grid'),drawBorder:false},ticks:{color:css('--muted'),font:{size:9},maxTicksLimit:6}},
+        y:{min:0,grid:{color:css('--grid'),drawBorder:false},ticks:{color:css('--muted'),font:{size:10},callback:v=>v+'мс'}}
+      }
     }
   });
 }
