@@ -1,12 +1,12 @@
 {
-  "last_updated": "2026-11-29T07:15:35.101139+00:00",
+  "last_updated": "2026-11-29T07:17:23.489009+00:00",
   "sites": {
     "Root": {
       "url": "https://zloba010.github.io/",
       "repo": "zloba010.github.io",
       "current_status": "up",
       "current_code": 200,
-      "current_ms": 141,
+      "current_ms": 45,
       "history": [
         {
           "time": "2026-11-27T17:48:09+00:00",
@@ -248,6 +248,13 @@
           "ms": 141,
           "code": 200,
           "is_functional": true
+        },
+        {
+          "time": "2026-11-29T07:17:20.579371+00:00",
+          "status": "up",
+          "ms": 45,
+          "code": 200,
+          "is_functional": true
         }
       ],
       "daily": [
@@ -273,16 +280,22 @@
         },
         {
           "date": "2026-11-29",
-          "checks": 14,
-          "up": 14,
+          "checks": 15,
+          "up": 15,
           "errors": 0,
-          "sum_ms": 2025,
+          "sum_ms": 2070,
           "max_ms": 307
         }
       ],
       "incidents": [],
       "deploys": [],
       "commits": [
+        {
+          "sha": "f77ba02",
+          "date": "2026-11-29T07:15:35Z",
+          "author": "TroubleTab Monitor Bot",
+          "msg": "chore(monitor): метрики 2026-11-29T07:15:35Z"
+        },
         {
           "sha": "8254f43",
           "date": "2026-11-29T05:36:41Z",
@@ -366,16 +379,10 @@
           "date": "2026-11-29T02:45:15Z",
           "author": "TroubleTab Monitor Bot",
           "msg": "chore(monitor): метрики 2026-11-29T02:45:15Z"
-        },
-        {
-          "sha": "560f513",
-          "date": "2026-11-29T02:44:57Z",
-          "author": "Kizamia",
-          "msg": "cms.html"
         }
       ],
       "runs": [],
-      "current_time": "2026-11-29T07:15:30.479673+00:00",
+      "current_time": "2026-11-29T07:17:20.579371+00:00",
       "is_functional": true,
       "errors": []
     },
@@ -384,7 +391,7 @@
       "repo": "KFWR---Kizami-Free-Web-Reader",
       "current_status": "up",
       "current_code": 200,
-      "current_ms": 157,
+      "current_ms": 63,
       "history": [
         {
           "time": "2026-11-27T17:48:09+00:00",
@@ -626,6 +633,13 @@
           "ms": 157,
           "code": 200,
           "is_functional": true
+        },
+        {
+          "time": "2026-11-29T07:17:21.299373+00:00",
+          "status": "up",
+          "ms": 63,
+          "code": 200,
+          "is_functional": true
         }
       ],
       "daily": [
@@ -651,10 +665,10 @@
         },
         {
           "date": "2026-11-29",
-          "checks": 14,
-          "up": 14,
+          "checks": 15,
+          "up": 15,
           "errors": 0,
-          "sum_ms": 2503,
+          "sum_ms": 2566,
           "max_ms": 585
         }
       ],
@@ -753,7 +767,7 @@
         }
       ],
       "runs": [],
-      "current_time": "2026-11-29T07:15:31.561486+00:00",
+      "current_time": "2026-11-29T07:17:21.299373+00:00",
       "is_functional": true,
       "errors": []
     },
@@ -762,7 +776,7 @@
       "repo": "kizamianotes",
       "current_status": "up",
       "current_code": 200,
-      "current_ms": 179,
+      "current_ms": 44,
       "history": [
         {
           "time": "2026-11-27T17:48:09+00:00",
@@ -1004,6 +1018,13 @@
           "ms": 179,
           "code": 200,
           "is_functional": true
+        },
+        {
+          "time": "2026-11-29T07:17:21.984009+00:00",
+          "status": "up",
+          "ms": 44,
+          "code": 200,
+          "is_functional": true
         }
       ],
       "daily": [
@@ -1029,10 +1050,10 @@
         },
         {
           "date": "2026-11-29",
-          "checks": 14,
-          "up": 14,
+          "checks": 15,
+          "up": 15,
           "errors": 0,
-          "sum_ms": 2180,
+          "sum_ms": 2224,
           "max_ms": 378
         }
       ],
@@ -1042,7 +1063,7 @@
           "end": null,
           "code": 200,
           "site": "Kizamia Notes",
-          "minutes": 1156.7
+          "minutes": 1158.5
         }
       ],
       "deploys": [],
@@ -1091,7 +1112,7 @@
         }
       ],
       "runs": [],
-      "current_time": "2026-11-29T07:15:32.611244+00:00",
+      "current_time": "2026-11-29T07:17:21.984009+00:00",
       "is_functional": true,
       "errors": []
     },
@@ -1100,7 +1121,7 @@
       "repo": "KizamiaUpscaleImage",
       "current_status": "up",
       "current_code": 200,
-      "current_ms": 158,
+      "current_ms": 49,
       "history": [
         {
           "time": "2026-11-27T17:48:09+00:00",
@@ -1342,6 +1363,13 @@
           "ms": 158,
           "code": 200,
           "is_functional": true
+        },
+        {
+          "time": "2026-11-29T07:17:22.493212+00:00",
+          "status": "up",
+          "ms": 49,
+          "code": 200,
+          "is_functional": true
         }
       ],
       "daily": [
@@ -1367,10 +1395,10 @@
         },
         {
           "date": "2026-11-29",
-          "checks": 14,
-          "up": 14,
+          "checks": 15,
+          "up": 15,
           "errors": 0,
-          "sum_ms": 1912,
+          "sum_ms": 1961,
           "max_ms": 227
         }
       ],
@@ -1451,7 +1479,7 @@
         }
       ],
       "runs": [],
-      "current_time": "2026-11-29T07:15:33.466671+00:00",
+      "current_time": "2026-11-29T07:17:22.493212+00:00",
       "is_functional": true,
       "errors": []
     },
@@ -1460,7 +1488,7 @@
       "repo": "Kizamia-Weather",
       "current_status": "up",
       "current_code": 200,
-      "current_ms": 159,
+      "current_ms": 32,
       "history": [
         {
           "time": "2026-11-27T17:48:09+00:00",
@@ -1702,6 +1730,13 @@
           "ms": 159,
           "code": 200,
           "is_functional": true
+        },
+        {
+          "time": "2026-11-29T07:17:23.068756+00:00",
+          "status": "up",
+          "ms": 32,
+          "code": 200,
+          "is_functional": true
         }
       ],
       "daily": [
@@ -1727,10 +1762,10 @@
         },
         {
           "date": "2026-11-29",
-          "checks": 14,
-          "up": 14,
+          "checks": 15,
+          "up": 15,
           "errors": 0,
-          "sum_ms": 2182,
+          "sum_ms": 2214,
           "max_ms": 345
         }
       ],
@@ -1763,85 +1798,13 @@
         }
       ],
       "runs": [],
-      "current_time": "2026-11-29T07:15:34.445591+00:00",
+      "current_time": "2026-11-29T07:17:23.068756+00:00",
       "is_functional": true,
       "errors": []
     }
   },
   "critical_issues": [],
   "logs": [
-    {
-      "time": "2026-11-29T03:25:45.459880+00:00",
-      "site": "Kizamia Weather",
-      "action": "✓ HTTP 200, 239мс",
-      "status": "success"
-    },
-    {
-      "time": "2026-11-29T03:25:46.391889+00:00",
-      "site": "Монитор",
-      "action": "Готово: 0 критических, 5 проверено",
-      "status": "success"
-    },
-    {
-      "time": "2026-11-29T04:27:04.663456+00:00",
-      "site": "Монитор",
-      "action": "Старт: 5 сервисов",
-      "status": "info"
-    },
-    {
-      "time": "2026-11-29T04:27:04.663469+00:00",
-      "site": "Root",
-      "action": "Начало проверки",
-      "status": "info"
-    },
-    {
-      "time": "2026-11-29T04:27:04.804253+00:00",
-      "site": "Root",
-      "action": "✓ HTTP 200, 140мс",
-      "status": "success"
-    },
-    {
-      "time": "2026-11-29T04:27:05.626532+00:00",
-      "site": "KFWR",
-      "action": "Начало проверки",
-      "status": "info"
-    },
-    {
-      "time": "2026-11-29T04:27:05.775295+00:00",
-      "site": "KFWR",
-      "action": "✓ HTTP 200, 148мс",
-      "status": "success"
-    },
-    {
-      "time": "2026-11-29T04:27:06.658374+00:00",
-      "site": "Kizamia Notes",
-      "action": "Начало проверки",
-      "status": "info"
-    },
-    {
-      "time": "2026-11-29T04:27:06.812067+00:00",
-      "site": "Kizamia Notes",
-      "action": "✓ HTTP 200, 153мс",
-      "status": "success"
-    },
-    {
-      "time": "2026-11-29T04:27:07.534732+00:00",
-      "site": "Upscale Image",
-      "action": "Начало проверки",
-      "status": "info"
-    },
-    {
-      "time": "2026-11-29T04:27:07.685712+00:00",
-      "site": "Upscale Image",
-      "action": "✓ HTTP 200, 150мс",
-      "status": "success"
-    },
-    {
-      "time": "2026-11-29T04:27:08.539870+00:00",
-      "site": "Kizamia Weather",
-      "action": "Начало проверки",
-      "status": "info"
-    },
     {
       "time": "2026-11-29T04:27:08.885607+00:00",
       "site": "Kizamia Weather",
@@ -2066,6 +2029,78 @@
     },
     {
       "time": "2026-11-29T07:15:35.101139+00:00",
+      "site": "Монитор",
+      "action": "Готово: 0 критических, 5 проверено",
+      "status": "success"
+    },
+    {
+      "time": "2026-11-29T07:17:20.533472+00:00",
+      "site": "Монитор",
+      "action": "Старт: 5 сервисов",
+      "status": "info"
+    },
+    {
+      "time": "2026-11-29T07:17:20.533484+00:00",
+      "site": "Root",
+      "action": "Начало проверки",
+      "status": "info"
+    },
+    {
+      "time": "2026-11-29T07:17:20.579371+00:00",
+      "site": "Root",
+      "action": "✓ HTTP 200, 45мс",
+      "status": "success"
+    },
+    {
+      "time": "2026-11-29T07:17:21.235548+00:00",
+      "site": "KFWR",
+      "action": "Начало проверки",
+      "status": "info"
+    },
+    {
+      "time": "2026-11-29T07:17:21.299373+00:00",
+      "site": "KFWR",
+      "action": "✓ HTTP 200, 63мс",
+      "status": "success"
+    },
+    {
+      "time": "2026-11-29T07:17:21.939018+00:00",
+      "site": "Kizamia Notes",
+      "action": "Начало проверки",
+      "status": "info"
+    },
+    {
+      "time": "2026-11-29T07:17:21.984009+00:00",
+      "site": "Kizamia Notes",
+      "action": "✓ HTTP 200, 44мс",
+      "status": "success"
+    },
+    {
+      "time": "2026-11-29T07:17:22.443820+00:00",
+      "site": "Upscale Image",
+      "action": "Начало проверки",
+      "status": "info"
+    },
+    {
+      "time": "2026-11-29T07:17:22.493212+00:00",
+      "site": "Upscale Image",
+      "action": "✓ HTTP 200, 49мс",
+      "status": "success"
+    },
+    {
+      "time": "2026-11-29T07:17:23.035914+00:00",
+      "site": "Kizamia Weather",
+      "action": "Начало проверки",
+      "status": "info"
+    },
+    {
+      "time": "2026-11-29T07:17:23.068756+00:00",
+      "site": "Kizamia Weather",
+      "action": "✓ HTTP 200, 32мс",
+      "status": "success"
+    },
+    {
+      "time": "2026-11-29T07:17:23.489009+00:00",
       "site": "Монитор",
       "action": "Готово: 0 критических, 5 проверено",
       "status": "success"
